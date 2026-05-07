@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CasaMeltDown Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #020617;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #38bdf8;
+    margin-right: 10px;
+}
+
+.xp-bar {
+    width: 150px;
+    height: 10px;
+    background: gray;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.xp-fill {
+    height: 100%;
+    background: lime;
+    width: 60%;
+}
+
+/* MAIN */
+.container {
+    display: flex;
+    padding: 20px;
+}
+
+/* LEFT - MAP */
+.map {
+    flex: 2;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.map h2 {
+    margin-top: 0;
+}
+
+.level {
+    padding: 15px;
+    margin: 10px 0;
+    background: #334155;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.level.locked {
+    background: #111827;
+    color: gray;
+}
+
+/* RIGHT PANEL */
+.sidebar {
+    flex: 1;
+    margin-left: 20px;
+}
+
+/* MISSION */
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: gray;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: orange;
+    width: 50%;
+}
+
+/* BUTTON */
+.btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #38bdf8;
+    border-radius: 10px;
+    margin-top: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="profile">
+        <div class="avatar"></div>
+        <div>
+            <div>Player Lv. 5</div>
+            <div class="xp-bar">
+                <div class="xp-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        💰 120 Gold
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- MAP -->
+    <div class="map">
+        <h2>🗺️ World Map</h2>
+
+        <div class="level" onclick="goBattle()">
+            🌳 Forest (Beginner)
+        </div>
+
+        <div class="level">
+            🏜️ Desert (Intermediate)
+        </div>
+
+        <div class="level locked">
+            🏰 Castle (Boss Locked)
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="sidebar">
+
+        <!-- CURRENT MISSION -->
+        <div class="card">
+            <h3>🔥 Current Mission</h3>
+            <p>Learn Python Loop</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <a href="/" class="btn">⚔️ Start Battle</a>
+        </div>
+
+        <!-- STATS -->
+        <div class="card">
+            <h3>📊 Stats</h3>
+            <p>Accuracy: 80%</p>
+            <p>Combo Best: x5</p>
+            <p>Weak Topic: Loop</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function goBattle() {
+    window.location.href = "/";
+}
+</script>
+
+</body>
+</html>

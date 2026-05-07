@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CasaMeltDown Battle</title>
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+.enemy {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.hp-bar {
+    height: 20px;
+    background: red;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.player-hp {
+    height: 20px;
+    background: green;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.question {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.options button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: #1e293b;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.options button:hover {
+    background: #38bdf8;
+}
+
+.correct {
+    background: #22c55e !important;
+}
+
+.wrong {
+    background: #ef4444 !important;
+}
+
+.stats {
+    margin-top: 20px;
+}
+
+.combo {
+    color: orange;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="enemy">
+        👾 Bug Monster
+        <div class="hp-bar" id="enemyHP"></div>
+    </div>
+
+    <div>
+        ❤️ Player HP
+        <div class="player-hp" id="playerHP"></div>
+    </div>
+
+    <div class="question" id="question">
+        What is the output of: for i in range(3): print(i)
+    </div>
+
+    <div class="options">
+        <button onclick="answer(this, true)">0 1 2</button>
+        <button onclick="answer(this, false)">1 2 3</button>
+        <button onclick="answer(this, false)">0 1 2 3</button>
+        <button onclick="answer(this, false)">Error</button>
+    </div>
+
+    <div class="stats">
+        🔥 Combo: <span class="combo" id="combo">0</span>
+    </div>
+
+</div>
+
+<script>
+let enemyHP = 100;
+let playerHP = 100;
+let combo = 0;
+
+function updateBars() {
+    document.getElementById("enemyHP").style.width = enemyHP + "%";
+    document.getElementById("playerHP").style.width = playerHP + "%";
+}
+
+function answer(btn, correct) {
+    let buttons = document.querySelectorAll("button");
+
+    buttons.forEach(b => b.disabled = true);
+
+    if (correct) {
+        btn.classList.add("correct");
+        combo++;
+        let damage = 10 + combo * 2;
+        enemyHP -= damage;
+    } else {
+        btn.classList.add("wrong");
+        combo = 0;
+        playerHP -= 15;
+    }
+
+    document.getElementById("combo").innerText = combo;
+    updateBars();
+
+    setTimeout(() => {
+        buttons.forEach(b => {
+            b.disabled = false;
+            b.classList.remove("correct", "wrong");
+        });
+
+        nextQuestion();
+
+    }, 1000);
+}
+
+function nextQuestion() {
+    // 你之後可以接 backend
+    document.getElementById("question").innerText = "Next Question Coming...";
+}
+
+updateBars();
+</script>
+
+</body>
+</html>
